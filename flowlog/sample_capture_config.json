@@ -1,0 +1,16 @@
+{
+  "_comment": "SIMULATED flow log capture document, hand-written to demo the auditor. Not an export from OCI Logging.",
+  "capture": {
+    "sampling_rate": 100,
+    "retention_days": 90,
+    "fields": ["srcaddr", "dstaddr", "srcport", "dstport", "protocol", "action"],
+    "filter": "action = 'REJECT'"
+  },
+  "targets": [
+    {"resource": "prod-web-subnet", "role": "prod"},
+    {"resource": "prod-db-subnet", "role": "prod"}
+  ],
+  "exemptions": [
+    {"resource": "legacy-peering-subnet", "reason": "decommissioning this quarter", "expires": "2027-03-31"}
+  ]
+}
